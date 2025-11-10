@@ -28,7 +28,62 @@
 # OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 add_subdirectory(hopper)
-add_subdirectory(blackwell)
+# add_subdirectory(blackwell)
+
+cutlass_example_add_executable(
+  cute_test
+  test.cpp
+)
+
+cutlass_example_add_executable(
+  cute_tutorial_sgemm
+  sgemm.cu
+)
+
+cutlass_example_add_executable(
+  cute_tutorial_sgemm2
+  sgemm2.cu
+)
+
+cutlass_example_add_executable(
+  cute_tutorial_sgemm3
+  sgemm3.cu
+)
+
+cutlass_example_add_executable(
+  cute_tutorial_sgemm4
+  sgemm4.cu
+)
+
+cutlass_example_add_executable(
+  cute_tutorial_sgemm5
+  sgemm5.cu
+)
+
+cutlass_example_add_executable(
+  cute_tutorial_sgemm6
+  sgemm6.cu
+)
+
+cutlass_example_add_executable(
+  cute_tutorial_sgemm7a
+  sgemm7a.cu
+)
+
+cutlass_example_add_executable(
+  cute_tutorial_sgemm7b
+  sgemm7b.cu
+)
+
+cutlass_example_add_executable(
+  cute_tutorial_sgemm7c
+  sgemm7c.cu
+)
+
+# cutlass_example_add_executable(
+#   cute_tutorial_sgemm8
+#   sgemm8.cu
+# )
 
 cutlass_example_add_executable(
   cute_tutorial_sgemm_1

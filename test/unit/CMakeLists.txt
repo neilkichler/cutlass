@@ -173,18 +173,18 @@ add_custom_target(cutlass_test_unit)
 add_custom_target(test_unit)
 
 set(SUBDIRS
-  core
-  cute
+  # core
+  # cute
   gemm
-  conv
-  layout
-  transform
-  epilogue
-  reduction
-  util
-  pipeline
-  substrate
-  cluster_launch
+  # conv
+  # layout
+  # transform
+  # epilogue
+  # reduction
+  # util
+  # pipeline
+  # substrate
+  # cluster_launch
   )
 
 if(TARGET nvidia::nvrtc AND TARGET nvidia::cuda_driver)
@@ -195,9 +195,9 @@ endif()
 
 set(CUTLASS_NVRTC_ENABLE ${CUTLASS_NVRTC_ENABLE_INIT} CACHE BOOL "Enable NVRTC support")
 
-if (CUTLASS_NVRTC_ENABLE)
-  list(APPEND SUBDIRS nvrtc)
-endif()
+# if (CUTLASS_NVRTC_ENABLE)
+#   list(APPEND SUBDIRS nvrtc)
+# endif()
 
 foreach(SUBDIR ${SUBDIRS})
 

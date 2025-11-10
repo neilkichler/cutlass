@@ -87,6 +87,7 @@ struct Mma<
 
 #if defined(CUTLASS_ARCH_MMA_SM90_F64_MMA_ENABLED)
 
+        // if (threadIdx.x == 0) printf("HELLO from 16x8x4 \n");
   double const *A = reinterpret_cast<double const *>(&a);
   double const *B = reinterpret_cast<double const *>(&b);
 
@@ -150,13 +151,14 @@ struct Mma<
 
 #if defined(CUTLASS_ARCH_MMA_SM90_F64_MMA_ENABLED)
 
+        if (threadIdx.x == 0) printf("HELLO from 16x8x8 \n");
   double const *A = reinterpret_cast<double const *>(&a);
   double const *B = reinterpret_cast<double const *>(&b);
 
   double const *C = reinterpret_cast<double const *>(&c);
   double *D = reinterpret_cast<double *>(&d);
 
-  asm volatile("mma.sync.aligned.m16n8k8.row.col.f64.f64.f64.f64 {%0, %1, %2, %3}, {%4, %5, %6, %7}, {%8, %9}, {%10, %11, %12, %13};\n"
+  asm volatile("mma.sync.aligned.m16n8k8.row.col.f64.f64.f64.f64.rp {%0, %1, %2, %3}, {%4, %5, %6, %7}, {%8, %9}, {%10, %11, %12, %13};\n"
       : "=d"(D[0]), "=d"(d[1]), "=d"(d[2]), "=d"(d[3])
       : "d"(A[0]), "d"(A[1]), "d"(A[2]), "d"(A[3]),
         "d"(B[0]), "d"(B[1]),
@@ -214,6 +216,7 @@ struct Mma<
     
 #if defined(CUTLASS_ARCH_MMA_SM90_F64_MMA_ENABLED)
 
+        if (threadIdx.x == 0) printf("HELLO from 16x8x16 \n");
   double const *A = reinterpret_cast<double const *>(&a);
   double const *B = reinterpret_cast<double const *>(&b);
 
@@ -222,7 +225,7 @@ struct Mma<
 
   asm volatile("mma.sync.aligned.m16n8k16.row.col.f64.f64.f64.f64 {%0, %1, %2, %3}, {%4, %5, %6, %7, %8, %9, %10, %11}, {%12, %13, %14, %15}, {%16, %17, %18, %19};\n"
       : "=d"(D[0]), "=d"(D[1]), "=d"(D[2]), "=d"(D[3])
-      : "d"(A[0]), "d"(A[1]), "d"(A[2]), "d"(A[3]), "d"(A[4]), "d"(A[5]), "d"(A[6]), "d"(A[7]),
+      : "d"(A[0]), "d"(A[2]), "d"(A[2]), "d"(A[3]), "d"(A[4]), "d"(A[5]), "d"(A[6]), "d"(A[7]),
         "d"(B[0]), "d"(B[1]), "d"(B[2]), "d"(B[3]), 
         "d"(C[0]), "d"(C[1]), "d"(C[2]), "d"(C[3]));
 

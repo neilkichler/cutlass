@@ -463,15 +463,15 @@ int main(int argc, char** argv)
 
 #if defined(CUTLASS_ARCH_MMA_SM90_SUPPORTED)
 
-  int m = 512;
+  int m = 4096;
   if (argc >= 2)
     sscanf(argv[1], "%d", &m);
 
-  int n = 256;
+  int n = 4096;
   if (argc >= 3)
     sscanf(argv[2], "%d", &n);
 
-  int k = 1024;
+  int k = 4096;
   if (argc >= 4)
     sscanf(argv[3], "%d", &k);
 

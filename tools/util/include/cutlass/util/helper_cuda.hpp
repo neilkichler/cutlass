@@ -57,7 +57,7 @@ device_init(int device_id, bool quiet = false)
   //float device_giga_bandwidth = float(device_prop.memoryBusWidth) * device_prop.memoryClockRate * 2 / 8 / 1000 / 1000;
 
   if (!quiet) {
-    printf("Using device %d: %s  (SM%d, %d SMs)\n",
+    printf("% Using device %d: %s  (SM%d, %d SMs)\n",
            device_id, device_prop.name,
            device_prop.major * 10 + device_prop.minor,
            device_prop.multiProcessorCount);
